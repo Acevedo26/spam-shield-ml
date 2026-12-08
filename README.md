@@ -1,4 +1,4 @@
-# Clasificador de correos spam / ham con Machine Learning
+# spam-shield-ml — Clasificador de correos spam / ham con Machine Learning
 
 **Caso práctico #3 — Aplicación del concepto de Machine Learning**
 José Andrés Acevedo Fallas · Paradigmas de Programación
@@ -24,7 +24,7 @@ texto del correo → TfidfVectorizer (palabras + bigramas) → MultinomialNB →
 
 ## Datos
 
-- **Por defecto:** 5.400 correos simulados en español (`src/generar_datos.py`), con un 15.9 % de spam, 8 tipos de spam (premios, phishing, productos, inversiones, préstamos, empleo falso, spam disfrazado y cuentas comprometidas) y 6 tipos de correo legítimo. Incluye casos difíciles, ofuscación (`gr@tis`, `pr3mio`) y un 1 % de etiquetas invertidas.
+- **Por defecto:** 5.400 correos simulados en español (`src/generar_datos.py`), con un 15 % de spam, 8 tipos de spam (premios, phishing, productos, inversiones, préstamos, empleo falso, spam disfrazado y cuentas comprometidas) y 6 tipos de correo legítimo. Incluye casos difíciles, ofuscación (`gr@tis`, `pr3mio`) y un 1 % de etiquetas invertidas.
 - **Alternativa real:** [SMS Spam Collection (UCI)](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), 5.574 SMS en inglés. Se descarga automáticamente con `--fuente uci`.
 
 ## Estructura
@@ -41,7 +41,7 @@ spam-classifier-ml/
 │   └── salida_ejecucion.txt   salida de la terminal
 ├── src/
 │   ├── generar_datos.py       simulación del buzón de correo
-│   └── train_spam_pipeline.py pipeline completo (EDA → evaluación → interpretación)
+│   └── pipeline_spam.py       pipeline completo (EDA → evaluación → interpretación)
 ├── requirements.txt
 └── README.md
 ```
@@ -51,8 +51,7 @@ spam-classifier-ml/
 ```bash
 pip install -r requirements.txt
 python src/generar_datos.py                      # opcional: el pipeline lo genera si no existe
-python src/train_spam_pipeline.py                # datos simulados (≈ 30 s)
-python src/train_spam_pipeline.py --fuente uci   # SMS Spam Collection (requiere internet)
+python src/pipeline_spam.py                      # datos simulados (≈ 30 s)
 ```
 
 En **Google Colab**: abra `notebooks/spam_classification.ipynb`, coloque la URL de este repositorio en la primera celda y ejecute todas las celdas.
@@ -61,7 +60,7 @@ En **Google Colab**: abra `notebooks/spam_classification.ipynb`, coloque la URL 
 
 ```python
 import joblib
-modelo = joblib.load("models/spam_nb_simulado.joblib")
+modelo = joblib.load("models/spam_pipeline.joblib")
 p = modelo.predict_proba(["Su cuenta será suspendida, verifique su clave en http://..."])[:, 1]
 print(f"P(spam) = {p[0]:.1%}")
 ```
