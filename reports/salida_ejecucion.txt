@@ -1,0 +1,86 @@
+====================================================================== 
+1. CARGA Y ANÁLISIS EXPLORATORIO
+======================================================================
+Total de mensajes: 5400
+Ham : 4544 (84.1%)
+Spam: 856 (15.9%)
+
+Mediana de rasgos por clase:
+        caracteres  enlaces  pct_mayusculas  signos_exclamacion  cifras
+label                                                                 
+ham         208.0      0.0             4.0                 0.0     3.0
+spam        232.0      1.0             5.1                 0.0     6.0
+
+Entrenamiento: 4320 | Prueba: 1080
+
+====================================================================== 
+2. LÍNEAS BASE (en prueba)
+======================================================================
+Siempre «ham» (Dummy)    accuracy=0.8417 | precision=0.0000 | recall=0.0000 | f1=0.0000
+Filtro por reglas        accuracy=0.8491 | precision=0.5241 | recall=0.5088 | f1=0.5163
+
+====================================================================== 
+3. VALIDACIÓN CRUZADA DEL PIPELINE BASE (5 folds)
+======================================================================
+accuracy  : 0.9854 ± 0.0027
+precision : 0.9905 ± 0.0060
+recall    : 0.9168 ± 0.0135
+f1        : 0.9522 ± 0.0090
+roc_auc   : 0.9700 ± 0.0061
+
+====================================================================== 
+4. BÚSQUEDA DE HIPERPARÁMETROS
+======================================================================
+Combinaciones evaluadas: 56 x 5 folds = 280 entrenamientos (23.1 s)
+Mejores hiperparámetros: {'clf__alpha': 0.01, 'tfidf__max_features': 3000, 'tfidf__ngram_range': (1, 2)}
+Mejor F1 en validación cruzada: 0.9632
+
+Validación cruzada del modelo ajustado:
+accuracy  : 0.9887 ± 0.0027
+precision : 0.9907 ± 0.0058
+recall    : 0.9372 ± 0.0127
+f1        : 0.9632 ± 0.0088
+roc_auc   : 0.9722 ± 0.0064
+
+====================================================================== 
+5. EVALUACIÓN FINAL EN PRUEBA
+======================================================================
+              precision    recall  f1-score   support
+
+         ham     0.9816    0.9978    0.9896       909
+        spam     0.9872    0.9006    0.9419       171
+
+    accuracy                         0.9824      1080
+   macro avg     0.9844    0.9492    0.9658      1080
+weighted avg     0.9825    0.9824    0.9821      1080
+
+
+====================================================================== 
+6. CURVA DE APRENDIZAJE
+======================================================================
+F1 validación por tamaño: [0.937, 0.954, 0.958, 0.961, 0.961, 0.962, 0.963, 0.963]
+
+====================================================================== 
+7. INTERPRETACIÓN DEL MODELO
+======================================================================
+Top SPAM: verificacion, premio, acceso, http verificacion, seguridad, precio, http bit, actue, garantizado, 100 garantizado, click, suspendida, ganador, sera suspendida, cuenta sera
+Top HAM : cliente pidio, hola cliente, cambio, avisan, estimados, estudiantes, cambios, re cambios, cambios cronograma, vence, informe enlace, duda avisan, reunion hoy, estimados estudiantes, estudiantes recuerdo
+Errores totales: 19 (FP=2, FN=17); de ellos, 15 corresponden a etiquetas mal marcadas.
+Métricas frente a la etiqueta verdadera: {'accuracy': 0.9963, 'precision': 1.0, 'recall': 0.975, 'f1': 0.9873, 'roc_auc': 1.0}
+Errores reales del modelo:
+  FN P(spam)=0.00 | Documento. Hola! El jueves celebramos el cumpleaños de Adriana en la casa, a partir de las 1:00 p.m.. Avisame si podés l
+  FN P(spam)=0.06 | Hola!. Hola! Ya subí las fotos de la graduación a https://tinyurl.com/n42mys, decime cuáles te gustan. Mirá esto: https:
+  FN P(spam)=0.13 | Documento. Te paso las fotos del paseo del fin de semana. Quedaron muy bonitas, sobre todo las de la playa. Un abrazo, P
+  FN P(spam)=0.24 | Hola!. Hola! El martes celebramos el cumpleaños de Karla en la casa, a partir de las 7:00 p.m.. Avisame si podés llegar 
+
+====================================================================== 
+8. GUARDADO Y USO DEL MODELO
+======================================================================
+Modelo guardado en models/spam_nb_simulado.joblib
+Clasificación de correos nuevos:
+  [SPAM] P(spam)=100.0% | Felicidades! Ganaste un iPhone, reclama tu premio gratis en http://premios-
+  [HAM ] P(spam)=  0.0% | Hola profe, adjunto el informe del caso práctico y el enlace al repositorio
+  [SPAM] P(spam)=100.0% | Estimado cliente, su cuenta será suspendida. Verifique su contraseña en htt
+  [HAM ] P(spam)=  0.2% | Felicidades María, por tu compra ganaste un cupón de 15% de descuento en Li
+
+Tiempo total: 30.8 s. Resultados en reports/resultados_simulado.json

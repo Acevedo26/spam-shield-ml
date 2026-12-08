@@ -1,0 +1,445 @@
+{
+  "fuente": "simulado",
+  "eda": {
+    "caracteres": {
+      "ham": 208.0,
+      "spam": 232.0
+    },
+    "enlaces": {
+      "ham": 0.0,
+      "spam": 1.0
+    },
+    "pct_mayusculas": {
+      "ham": 4.0,
+      "spam": 5.1
+    },
+    "signos_exclamacion": {
+      "ham": 0.0,
+      "spam": 0.0
+    },
+    "cifras": {
+      "ham": 3.0,
+      "spam": 6.0
+    }
+  },
+  "n_total": 5400,
+  "n_spam": 856,
+  "n_train": 4320,
+  "n_test": 1080,
+  "lineas_base": {
+    "Siempre «ham» (Dummy)": {
+      "accuracy": 0.8416666666666667,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "Filtro por reglas": {
+      "accuracy": 0.8490740740740741,
+      "precision": 0.5240963855421686,
+      "recall": 0.5087719298245614,
+      "f1": 0.516320474777448
+    }
+  },
+  "cv_base": {
+    "accuracy": {
+      "media": 0.9854166666666666,
+      "std": 0.002699514766132111,
+      "folds": [
+        0.9895833333333334,
+        0.9872685185185185,
+        0.9849537037037037,
+        0.9826388888888888,
+        0.9826388888888888
+      ]
+    },
+    "precision": {
+      "media": 0.9905250305250306,
+      "std": 0.005952978899868572,
+      "folds": [
+        0.9923076923076923,
+        1.0,
+        0.9920634920634921,
+        0.9841269841269841,
+        0.9841269841269841
+      ]
+    },
+    "recall": {
+      "media": 0.9167883211678832,
+      "std": 0.01353812919050466,
+      "folds": [
+        0.9416058394160584,
+        0.9197080291970803,
+        0.9124087591240876,
+        0.9051094890510949,
+        0.9051094890510949
+      ]
+    },
+    "f1": {
+      "media": 0.952193788183022,
+      "std": 0.009027568913710537,
+      "folds": [
+        0.9662921348314607,
+        0.9581749049429658,
+        0.9505703422053232,
+        0.9429657794676806,
+        0.9429657794676806
+      ]
+    },
+    "roc_auc": {
+      "media": 0.9700157632104741,
+      "std": 0.00610457672028978,
+      "folds": [
+        0.9804817317442946,
+        0.9656020642777537,
+        0.971485657486521,
+        0.9625899858432314,
+        0.9699193767005694
+      ]
+    }
+  },
+  "mejores_params": {
+    "clf__alpha": "0.01",
+    "tfidf__max_features": "3000",
+    "tfidf__ngram_range": "(1, 2)"
+  },
+  "mejor_f1_cv": 0.96320505126007,
+  "cv_mejor": {
+    "accuracy": {
+      "media": 0.9886574074074075,
+      "std": 0.0026795918756458655,
+      "folds": [
+        0.9918981481481481,
+        0.9907407407407407,
+        0.9895833333333334,
+        0.9861111111111112,
+        0.9849537037037037
+      ]
+    },
+    "precision": {
+      "media": 0.9907206117525884,
+      "std": 0.00584019287884718,
+      "folds": [
+        0.9924242424242424,
+        1.0,
+        0.9923076923076923,
+        0.9844961240310077,
+        0.984375
+      ]
+    },
+    "recall": {
+      "media": 0.9372262773722628,
+      "std": 0.012726712243914393,
+      "folds": [
+        0.9562043795620438,
+        0.9416058394160584,
+        0.9416058394160584,
+        0.927007299270073,
+        0.9197080291970803
+      ]
+    },
+    "f1": {
+      "media": 0.96320505126007,
+      "std": 0.00883481363799752,
+      "folds": [
+        0.9739776951672863,
+        0.9699248120300752,
+        0.9662921348314607,
+        0.9548872180451128,
+        0.9509433962264151
+      ]
+    },
+    "roc_auc": {
+      "media": 0.9721573509774195,
+      "std": 0.0063705869518904555,
+      "folds": [
+        0.9816865631181037,
+        0.9712145704274141,
+        0.9696784104258076,
+        0.9625297442745409,
+        0.9756774666412315
+      ]
+    }
+  },
+  "test": {
+    "accuracy": 0.9824074074074074,
+    "precision": 0.9871794871794872,
+    "recall": 0.9005847953216374,
+    "f1": 0.9418960244648318,
+    "roc_auc": 0.9526116354325491,
+    "average_precision": 0.9237611225527814,
+    "matriz_confusion": [
+      [
+        907,
+        2
+      ],
+      [
+        17,
+        154
+      ]
+    ],
+    "reporte": {
+      "ham": {
+        "precision": 0.9816017316017316,
+        "recall": 0.9977997799779978,
+        "f1-score": 0.9896344789961812,
+        "support": 909.0
+      },
+      "spam": {
+        "precision": 0.9871794871794872,
+        "recall": 0.9005847953216374,
+        "f1-score": 0.9418960244648318,
+        "support": 171.0
+      },
+      "accuracy": 0.9824074074074074,
+      "macro avg": {
+        "precision": 0.9843906093906094,
+        "recall": 0.9491922876498176,
+        "f1-score": 0.9657652517305064,
+        "support": 1080.0
+      },
+      "weighted avg": {
+        "precision": 0.9824848762348762,
+        "recall": 0.9824074074074074,
+        "f1-score": 0.9820758903620509,
+        "support": 1080.0
+      }
+    }
+  },
+  "test_nb_base": {
+    "accuracy": 0.9805555555555555,
+    "precision": 0.987012987012987,
+    "recall": 0.8888888888888888,
+    "f1": 0.9353846153846154
+  },
+  "curva_aprendizaje": {
+    "tamanos": [
+      345,
+      789,
+      1234,
+      1678,
+      2122,
+      2567,
+      3011,
+      3456
+    ],
+    "train": [
+      0.9644889316424408,
+      0.9652120712642596,
+      0.9665143758788428,
+      0.9645367297203226,
+      0.9628124859214845,
+      0.9638224782227326,
+      0.964264248997646,
+      0.9632385685773907
+    ],
+    "val": [
+      0.936767775486311,
+      0.9537300644129768,
+      0.9584592279980552,
+      0.9608443230862134,
+      0.960844131808783,
+      0.9616388716601267,
+      0.96320505126007,
+      0.96320505126007
+    ]
+  },
+  "top_spam": {
+    "verificacion": 9.171504770182331,
+    "premio": 9.055816243764308,
+    "acceso": 8.782004011122204,
+    "http verificacion": 8.766694413662693,
+    "seguridad": 8.739403334131598,
+    "precio": 8.718653321760003,
+    "http bit": 8.683634688755417,
+    "actue": 8.671455086302942,
+    "garantizado": 8.624644118662312,
+    "100 garantizado": 8.593084112829075,
+    "click": 8.563882942697711,
+    "suspendida": 8.56374746508426,
+    "ganador": 8.54433218279603,
+    "sera suspendida": 8.538388233595406,
+    "cuenta sera": 8.521231912099577
+  },
+  "top_ham": {
+    "cliente pidio": -6.546017222772322,
+    "hola cliente": -6.5179153601572,
+    "cambio": -6.405709187764514,
+    "avisan": -6.387638154617408,
+    "estimados": -6.334098713337191,
+    "estudiantes": -6.325002183378331,
+    "cambios": -6.31775358366994,
+    "re cambios": -6.31775358366994,
+    "cambios cronograma": -6.3121437754616245,
+    "vence": -6.306852313694568,
+    "informe enlace": -6.290644027587426,
+    "duda avisan": -6.290415002627189,
+    "reunion hoy": -6.283799048800667,
+    "estimados estudiantes": -6.279137802922719,
+    "estudiantes recuerdo": -6.258369581281491
+  },
+  "errores": {
+    "total_errores": 19,
+    "fp": 2,
+    "fn": 17,
+    "por_etiqueta_invertida": 15,
+    "metricas_etiqueta_verdadera": {
+      "accuracy": 0.9962962962962963,
+      "precision": 1.0,
+      "recall": 0.975,
+      "f1": 0.9873417721518988,
+      "roc_auc": 0.9999796195652173
+    },
+    "errores_reales": [
+      {
+        "texto": "Documento. Hola! El jueves celebramos el cumpleaños de Adriana en la casa, a partir de las 1:00 p.m.. Avisame si podés llegar para contar cuántos somos. Mirá esto: https://teams.microsoft.com/l/ep8svw Cupos limitados.",
+        "real": 1,
+        "pred": 0,
+        "p_spam": 0.004810117879549843,
+        "invertida": false
+      },
+      {
+        "texto": "Hola!. Hola! Ya subí las fotos de la graduación a https://tinyurl.com/n42mys, decime cuáles te gustan. Mirá esto: https://teams.microsoft.com/l/q3d52u",
+        "real": 1,
+        "pred": 0,
+        "p_spam": 0.05625786495285128,
+        "invertida": false
+      },
+      {
+        "texto": "Documento. Te paso las fotos del paseo del fin de semana. Quedaron muy bonitas, sobre todo las de la playa. Un abrazo, Pablo. Confirmá acá: https://drive.google.com/file/dz2n2t",
+        "real": 1,
+        "pred": 0,
+        "p_spam": 0.13103074054602368,
+        "invertida": false
+      },
+      {
+        "texto": "Hola!. Hola! El martes celebramos el cumpleaños de Karla en la casa, a partir de las 7:00 p.m.. Avisame si podés llegar para contar cuántos somos. Abrí este enlace: https://teams.microsoft.com/l/3kfhyy",
+        "real": 1,
+        "pred": 0,
+        "p_spam": 0.24016442302432645,
+        "invertida": false
+      }
+    ],
+    "ejemplos_invertidas": [
+      {
+        "texto": "Avance del proyecto. Hola, el cliente pidió mover entrega al lunes. ¿Podemos conversar a las 8:00 a.m. para reorganizar el cronograma? Gracias. Gracias.",
+        "real": 1,
+        "pred": 0,
+        "p_spam": 3.3389573792916444e-09,
+        "invertida": true
+      },
+      {
+        "texto": "Grupo de estudio. Saludos cordiales. Profesor, tengo consulta sobre la tarea de Estructuras de Datos: ¿la gráfica debe incluir la validación cruzada o solo resultado final? Muchas gracias. Mariana Estimados estudiantes, les recuerdo que la entrega del caso práctico de Estructuras de Datos vence el miércoles. Un abrazo.",
+        "real": 1,
+        "pred": 0,
+        "p_spam": 9.521021368028523e-10,
+        "invertida": true
+      },
+      {
+        "texto": "Minuta de la reunión. Hola equipo, les recuerdo que la reunión seguimiento será el martes a 1:00 p.m. en la sala 2. Por favor traigan avance de sus tareas. Saludos, Mariana. favor revise el enlace. Feliz día.",
+        "real": 1,
+        "pred": 0,
+        "p_spam": 8.727789507728759e-08,
+        "invertida": true
+      }
+    ]
+  },
+  "explicacion_spam": {
+    "texto": "Estimado cliente, su cuenta será suspendida. Verifique su contraseña en http://secure-login-a1.top",
+    "p_spam": 0.9999999999171578,
+    "aportes": [
+      [
+        "estimado cliente",
+        2.3811782517611766
+      ],
+      [
+        "verifique",
+        2.3740223660218565
+      ],
+      [
+        "contrasena http",
+        2.3418833699536212
+      ],
+      [
+        "cuenta sera",
+        2.329979755441848
+      ],
+      [
+        "sera suspendida",
+        2.319559926571456
+      ],
+      [
+        "suspendida",
+        2.31179856687318
+      ],
+      [
+        "estimado",
+        2.3047577686618115
+      ],
+      [
+        "http secure",
+        1.5261346420253346
+      ]
+    ]
+  },
+  "explicacion_ham": {
+    "texto": "Felicidades María, por tu compra ganaste un cupón de 15% de descuento en Librería Central.",
+    "p_spam": 0.0018560734039359005,
+    "aportes": [
+      [
+        "compra ganaste",
+        -1.326703439670696
+      ],
+      [
+        "central",
+        -0.7748514338369276
+      ],
+      [
+        "libreria",
+        -0.7748514338369276
+      ],
+      [
+        "libreria central",
+        -0.7748514338369276
+      ],
+      [
+        "cupon",
+        -0.5711126003175068
+      ],
+      [
+        "ganaste cupon",
+        -0.5106939742658329
+      ],
+      [
+        "15",
+        0.4975197376254705
+      ],
+      [
+        "compra",
+        -0.25688097579076447
+      ]
+    ]
+  },
+  "demo": [
+    {
+      "texto": "Felicidades! Ganaste un iPhone, reclama tu premio gratis en http://premios-x7.xyz",
+      "etiqueta": "SPAM",
+      "p_spam": 0.9999966887353087
+    },
+    {
+      "texto": "Hola profe, adjunto el informe del caso práctico y el enlace al repositorio.",
+      "etiqueta": "HAM",
+      "p_spam": 0.00011531298001203239
+    },
+    {
+      "texto": "Estimado cliente, su cuenta será suspendida. Verifique su contraseña en http://secure-login-a1.top",
+      "etiqueta": "SPAM",
+      "p_spam": 0.9999999999171578
+    },
+    {
+      "texto": "Felicidades María, por tu compra ganaste un cupón de 15% de descuento en Librería Central.",
+      "etiqueta": "HAM",
+      "p_spam": 0.0018560734039359005
+    }
+  ],
+  "tiempo_total_s": 30.778116941452026
+}
